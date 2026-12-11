@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TNBNU Media portfolio</title>
+<meta name="claude:search" content="A one-page portfolio for a video editing studio that edits short-form reels, TikToks, Shorts and video ads on monthly retainers. Visitors watch selected client edits, compare five monthly packages with prices, see the process and get in touch. Minimal, premium design in stone white, taupe grey and obsidian black, like a creative studio or editor's showreel site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--stone:#ece8e1;--stone2:#e2ddd4;--taupe:#8a8178;--taupe2:#b3aba1;--obs:#0e0e0f;--obs2:#1a1a1c;--bg:light-dark(var(--stone),#121213);--ink:light-dark(var(--obs),#ece8e1);--mut:light-dark(#5f5850,#b3aba1);--line:light-dark(#cfc8bd,#2c2b2a);--card:light-dark(#f5f2ed,#1a1a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:300}
+h1 b{font-weight:800}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:300}
+h3{font-size:20px}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--obs);color:var(--stone);padding:14px max(5vw,16px);border-bottom:1px solid #222}
+nav .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+nav b{font-weight:800;letter-spacing:.12em;margin-inline-end:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--taupe2);padding:10px 0}
+nav a:hover{color:var(--stone)}
+nav a.cta{color:var(--obs);background:var(--stone);padding:10px 18px;border-radius:999px;font-weight:700}
+.hero{background:var(--obs);color:var(--stone)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{font-size:18px;color:var(--taupe2);max-width:32em;margin:22px 0 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--stone);color:var(--obs)}
+.btn.ghost{background:transparent;color:var(--stone);border:1px solid var(--taupe)}
+a:focus-visible{outline:2px solid var(--taupe2);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid #2c2b2a}
+.facts div{padding:20px 16px 0 0}
+.facts strong{display:block;font-size:clamp(26px,3vw,36px);font-weight:300;color:var(--stone)}
+.facts span{font-size:14px;color:var(--taupe)}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.reel a{text-decoration:none}
+.reel a:nth-child(2){transform:translateY(-28px)}
+.frame{aspect-ratio:9/16;border-radius:20px;position:relative;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.frame .who{font-size:13px;letter-spacing:.08em;font-weight:700;opacity:.75}
+.frame .what{font-size:clamp(16px,1.7vw,22px);font-weight:300;line-height:1.15}
+.frame .pl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor}
+.f1{background:var(--stone);color:var(--obs)}
+.f2{background:var(--taupe);color:var(--obs)}
+.f3{background:var(--obs2);color:var(--stone);border:1px solid #2c2b2a}
+.lead{color:var(--mut);font-size:18px;max-width:38em;margin:16px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:40px}
+.clip{text-decoration:none;display:block}
+.clip .frame{transition:transform .25s}
+.clip:hover .frame{transform:translateY(-4px)}
+.clip .meta{padding:14px 2px 0;font-weight:700}
+.clip .meta span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.pk{background:light-dark(var(--stone2),#18181a)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:40px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan .kind{font-size:14px;color:var(--mut)}
+.plan .price{font-size:44px;font-weight:300;line-height:1;letter-spacing:-.03em}
+.plan .price small{font-size:15px;color:var(--mut);letter-spacing:0}
+.plan ul{margin:8px 0 0;padding:0;list-style:none}
+.plan li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.plan.top{background:var(--obs);color:var(--stone);border-color:var(--obs)}
+.plan.top .kind,.plan.top .price small{color:var(--taupe2)}
+.plan.top li{border-color:#2c2b2a}
+.terms{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:40px}
+.step{border-top:1px solid var(--ink);padding-top:18px}
+.step .n{font-size:14px;color:var(--taupe)}
+.step h3{margin-top:6px;font-weight:700}
+.step p{color:var(--mut);margin:8px 0 0}
+.contact{background:var(--obs);color:var(--stone)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact p{font-size:18px;color:var(--taupe2)}
+.card{background:var(--stone);color:var(--obs);border-radius:20px;padding:28px}
+.card dl{margin:0;display:grid;gap:16px}
+.card dt{font-size:14px;color:#5f5850}
+.card dd{margin:0;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+footer{background:var(--obs);color:var(--taupe);padding:22px max(5vw,16px);font-size:14px;border-top:1px solid #222}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(14,14,15,.92)}
+.lb{width:min(92vw,calc(86vh*9/16));aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}
+.lb iframe{width:100%;height:100%;border:0}
+.x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--stone);color:var(--obs);font:700 22px Manrope,sans-serif;cursor:pointer}
+@media(max-width:860px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav a:not(.cta){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clip .frame{transition:none}.clip:hover .frame{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>TNBNU MEDIA</b><a href="#work">Work</a><a href="#packages">Packages</a><a href="#process">Process</a><a class="cta" href="https://wa.me/254793635942">Book a call</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Short-form edits that <b>stop the scroll</b></h1>
+    <p>TNBNU Media is a video editing studio in Kenya. We edit reels and video ads for creators and brands on simple monthly plans, so you post consistently and never think about editing.</p>
+    <div class="btns"><a class="btn" href="#work">Watch the work</a><a class="btn ghost" href="#packages">See packages</a></div>
+    <div class="facts">
+      <div><strong>400+</strong><span>reels edited</span></div>
+      <div><strong>48h</strong><span>first-draft turnaround</span></div>
+      <div><strong>$300</strong><span>plans from, per month</span></div>
+    </div>
+  </div>
+  <div class="reel" id="hero"></div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p class="lead" style="margin:0">Brand reels, reviews and campaigns. Hook in the first second, tight pacing, captions that work with the sound off.</p></div>
+  <div class="work" id="clips"></div>
+</div></section>
+
+<section class="band pk" id="packages"><div class="wrap">
+  <h2>Monthly packages</h2>
+  <p class="lead">One fixed price a month. You send raw footage; we send back ready-to-post edits.</p>
+  <div class="plans" id="plans"></div>
+  <div class="terms"><span>Paid monthly, up front</span><span>2 revision rounds per video</span><span>3-month minimum, 10% off when you pay 3 months at once</span><span>Wise, Payoneer or PayPal</span></div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Start with a free sample edit</h2>
+    <p>Send us one raw clip. We'll edit it for free so you can judge the quality before committing to a month.</p>
+  </div>
+  <div class="card"><dl>
+    <div><dt>Website</dt><dd><a href="https://www.tnbnu.media">www.tnbnu.media</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:japheth@tnbnu.media">japheth@tnbnu.media</a></dd></div>
+    <div><dt>WhatsApp</dt><dd><a href="https://wa.me/254793635942">+254 793 635 942</a></dd></div>
+  </dl></div>
+</div></section>
+
+<dialog id="lb"><button class="x" id="x" aria-label="Close video">×</button><div class="lb"><iframe id="vf" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe></div></dialog>
+<footer><div class="wrap">TNBNU Media Ltd · Video editing studio · Kenya · Working with clients worldwide</div></footer>
+
+<script>
+{
+const clips=[
+ {id:"1OtmhOjiKaGIZwAkwsgiD9rm6hMe9ubP1",who:"KYRA",what:"Audi review",kind:"Car review reel",f:"f3"},
+ {id:"1caEosktOmZ4hFTq0R5ixQfSYFZu3I9Cj",who:"MACAASH",what:"The office",kind:"Brand reel",f:"f1"},
+ {id:"1ofH8dUYqNjNqtwJ3HY3F_gj_6qmo6TDK",who:"KEYSTONE",what:"Vaping is wrong",kind:"Campaign film",f:"f2"},
+ {id:"1P2QFZRYrjWIttnu13y0_7LGJg_GAPfg2",who:"MACAASH",what:"Brand story",kind:"Brand reel",f:"f3"},
+ {id:"1DOXt1PWFvWWPfX4m6RQcBUsVPm_TDArN",who:"KEYSTONE",what:"Behind the scenes",kind:"Campaign BTS",f:"f1"}
+];
+const plans=[
+ {k:"Short-form",n:"Starter",p:300,f:["12 reels a month","Captions and music","Hook-first editing"]},
+ {k:"Short-form",n:"Growth",p:500,f:["20 reels a month","Animated captions","B-roll and sound design","Hook rewrites"]},
+ {k:"Short-form",n:"Scale",p:750,f:["30 reels a month","Covers and thumbnails","48h turnaround","Monthly content calendar"]},
+ {k:"Ads",n:"Ad creative pack",p:400,f:["8 ad or UGC videos a month","3 different hooks for each","Sized for Meta, TikTok and YouTube"]},
+ {k:"Best value",n:"Ads + organic",p:650,top:1,f:["12 reels a month","8 ad variations a month","One editor who knows your brand"]}
+];
+const steps=[
+ ["Day 1","Kick-off call","We learn your brand, your audience and the creators you admire. You share a footage folder."],
+ ["Day 2–3","First edits","Your first videos arrive within 48 hours of footage, ready to review."],
+ ["Ongoing","Feedback","Comment straight on the video. Up to 2 revision rounds on each."],
+ ["Monthly","Review and plan","We look at what performed best and plan next month around it."]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pl='<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg></span>';
+const url=id=>`https://drive.google.com/file/d/${e(id)}/view`;
+const frame=c=>`<div class="frame ${c.f}"><span class="who">${e(c.who)}</span>${pl}<span class="what">${e(c.what)}</span></div>`;
+document.getElementById('hero').innerHTML=clips.slice(0,3).map(c=>`<a href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener" aria-label="Watch ${e(c.who)} ${e(c.what)}">${frame(c)}</a>`).join('');
+document.getElementById('clips').innerHTML=clips.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.who.charAt(0)+c.who.slice(1).toLowerCase())} · ${e(c.what)}<span>${e(c.kind)}</span></div></a>`).join('');
+document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}"><span class="kind">${e(p.k)}</span><h3>${e(p.n)}</h3><div class="price">$${p.p}<small> / month</small></div><ul>${p.f.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('');
+const lb=document.getElementById('lb'),vf=document.getElementById('vf');
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-id]');if(!a)return;ev.preventDefault();vf.src=`https://drive.google.com/file/d/${a.dataset.id}/preview`;lb.showModal()});
+document.getElementById('x').onclick=()=>lb.close();
+lb.addEventListener('close',()=>{vf.src='about:blank'});
+lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><span class="n">${e(s[0])}</span><h3>${e(s[1])}</h3><p>${e(s[2])}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
