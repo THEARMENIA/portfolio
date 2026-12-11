@@ -69,7 +69,7 @@ a:focus-visible{outline:2px solid var(--taupe2);outline-offset:3px}
 .plan.top li{border-color:#2c2b2a}
 .terms{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--mut);font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:40px}
-.step{border-top:1px solid var(--ink);padding-top:18px}
+.step{padding-top:22px}
 .step .n{font-size:14px;color:var(--taupe)}
 .step h3{margin-top:6px;font-weight:700}
 .step p{color:var(--mut);margin:8px 0 0}
@@ -137,6 +137,37 @@ dialog::backdrop{background:rgba(14,14,15,.92)}
 @media(max-width:860px){.ads.filt .clip.wide{grid-column:auto}}
 @media(max-width:600px){.ads.filt{grid-template-columns:repeat(2,minmax(0,1fr))}.ads.filt .clip.wide{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){.aura i{animation:none}.ads.swap{animation:none}}
+/* hover glow everywhere */
+.btn,.chip,nav a,.card a{transition:box-shadow .3s,background .2s,color .2s,border-color .2s}
+.btn:hover,.chip:hover,nav a.cta:hover{box-shadow:0 0 0 1px var(--taupe2),0 0 26px 6px rgba(179,171,161,.45)}
+nav a:not(.cta):hover,.card a:hover{text-shadow:0 0 14px rgba(236,232,225,.75)}
+.clip:hover .frame,.reel a:hover .frame{box-shadow:0 0 0 1px var(--taupe2),0 0 34px 8px rgba(179,171,161,.45),0 18px 40px -12px rgba(14,14,15,.45)}
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),light-dark(rgba(138,129,120,.22),rgba(236,232,225,.14)),transparent 70%)}
+.spot:hover::after{opacity:1}
+.plan.spot:hover,.card.spot:hover{box-shadow:0 0 0 1px var(--taupe2),0 0 40px 6px light-dark(rgba(138,129,120,.35),rgba(236,232,225,.18))}
+.plan.top.spot::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(236,232,225,.16),transparent 70%)}
+.ring{box-shadow:0 0 18px 2px rgba(179,171,161,.35)}
+/* continuity line */
+.flow>*{position:relative;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.flow.armed>*{opacity:.28;transform:translateY(8px)}
+.flow.armed>.lit{opacity:1;transform:none}
+.flow>*::before{content:"";position:absolute;top:-1px;left:0;right:-18px;height:2px;background:var(--line);z-index:1}
+.flow>*:last-child::before{right:0}
+.flow>* .seg{position:absolute;top:-1px;left:0;right:-18px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s ease-out;z-index:2}
+.flow>*:last-child .seg{right:0}
+.flow>.lit .seg{transform:scaleX(1)}
+.flow>* .dot{position:absolute;top:-6px;left:-1px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);z-index:3;transition:background .3s,border-color .3s,box-shadow .3s}
+.flow>.lit .dot{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px var(--bg),0 0 18px 4px rgba(138,129,120,.6)}
+.plans.flow{row-gap:34px;padding-top:6px}
+@media(min-width:1100px){.plans{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.plan{padding:22px}.plan .price{font-size:38px}.flow>*::before,.flow>* .seg{right:-14px}}
+.plans.flow>.plan .dot{left:22px}
+.plans.flow>.plan::before,.plans.flow>.plan .seg{left:24px}
+.plan.top .seg{background:var(--taupe2)}
+.pick{color:var(--mut);font-size:14px;margin:18px 0 0}
+@media(hover:none),(pointer:coarse){.pick{display:none}}
+@media(max-width:700px){.flow>*::before,.flow>* .seg{right:0}}
+@media(prefers-reduced-motion:reduce){.flow.armed>*{opacity:1;transform:none}.flow>* .seg{transition:none}}
 /* --- motion: cursor, scroll reveal, glow --- */
 .cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:50;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
 .cur{width:8px;height:8px;background:var(--taupe2);mix-blend-mode:difference}
@@ -199,6 +230,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 <section class="band pk" id="packages"><div class="wrap">
   <h2>Monthly packages</h2>
   <p class="lead">One fixed price a month. You send raw footage; we send back ready-to-post edits.</p>
+  <p class="note pick">Hover along the line to explore each plan.</p>
   <div class="plans" id="plans"></div>
   <div class="terms"><span>Paid monthly, up front</span><span>2 revision rounds per video</span><span>3-month minimum, 10% off when you pay 3 months at once</span><span>Wise, Payoneer or PayPal</span></div>
 </div></section>
@@ -213,7 +245,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
     <h2>Start with a free sample edit</h2>
     <p>Send us one raw clip. We'll edit it for free so you can judge the quality before committing to a month.</p>
   </div>
-  <div class="card"><dl>
+  <div class="card spot"><dl>
     <div><dt>Website</dt><dd><a href="https://www.tnbnu.media">www.tnbnu.media</a></dd></div>
     <div><dt>Email</dt><dd><a href="mailto:japheth@tnbnu.media">japheth@tnbnu.media</a></dd></div>
     <div><dt>WhatsApp</dt><dd><a href="https://wa.me/254793635942">+254 793 635 942</a></dd></div>
@@ -270,7 +302,7 @@ chips.addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(c)show
 show('');
 document.getElementById('hero').innerHTML=clips.slice(0,3).map(c=>`<a href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener" aria-label="Watch ${e(c.who)} ${e(c.what)}">${frame(c)}</a>`).join('');
 document.getElementById('clips').innerHTML=clips.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.who.charAt(0)+c.who.slice(1).toLowerCase())} · ${e(c.what)}<span>${e(c.kind)}</span></div></a>`).join('');
-document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}"><span class="kind">${e(p.k)}</span><h3>${e(p.n)}</h3><div class="price">$${p.p}<small> / month</small></div><ul>${p.f.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan spot${p.top?' top':''}"><i class="dot"></i><i class="seg"></i><span class="kind">${e(p.k)}</span><h3>${e(p.n)}</h3><div class="price">$${p.p}<small> / month</small></div><ul>${p.f.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('');
 const lb=document.getElementById('lb'),vf=document.getElementById('vf');
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-id]');if(!a)return;ev.preventDefault();document.querySelectorAll('a[data-id]').forEach(x=>x.classList.toggle('on',x.dataset.id===a.dataset.id));vf.parentElement.classList.toggle('wide',!!a.dataset.wide);vf.src=`https://drive.google.com/file/d/${a.dataset.id}/preview`;lb.showModal()});
 document.getElementById('x').onclick=()=>lb.close();
@@ -291,12 +323,26 @@ if(fine&&!still){
   const loop=()=>{rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)};loop();
 }
 if(!still&&'IntersectionObserver' in window){
-  const els=document.querySelectorAll('.band:not(.hero) h2, .band .lead, .clip, .plan, .step, .terms, .card');
+  const els=document.querySelectorAll('.band:not(.hero) h2, .band .lead, .clip, .terms');
   els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%5)*70)+'ms'});
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(el=>io.observe(el));
 }
-document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><span class="n">${e(s[0])}</span><h3>${e(s[1])}</h3><p>${e(s[2])}</p></div>`).join('');
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step spot"><i class="dot"></i><i class="seg"></i><span class="n">${e(s[0])}</span><h3>${e(s[1])}</h3><p>${e(s[2])}</p></div>`).join('');
+
+/* spotlight follows the cursor inside cards */
+document.addEventListener('pointermove',ev=>{const t=ev.target.closest&&ev.target.closest('.spot');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(ev.clientX-r.left)+'px');t.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true});
+/* continuity line: lights up step by step on hover (or scroll on touch), resets once you scroll away */
+const lineUp=(box)=>{
+  const items=[...box.children];let cur=-1;
+  const set=n=>{if(n===cur)return;const up=n>cur;items.forEach((el,i)=>{const on=i<=n;const d=up?Math.max(0,i-cur-1):Math.max(0,cur-i);el.querySelector('.seg').style.transitionDelay=(d*0.16)+'s';el.style.transitionDelay=(d*0.16)+'s';el.classList.toggle('lit',on)});cur=n};
+  if(still){set(items.length-1);return}
+  box.classList.add('flow','armed');
+  if(fine){box.addEventListener('pointerover',ev=>{const it=ev.target.closest('.flow>*');if(it&&it.parentElement===box)set(Math.max(cur,items.indexOf(it)))})}
+  else{const onScroll=()=>{let n=-1;items.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.75)n=i});set(n)};addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)set(-1)})).observe(box);
+};
+lineUp(document.getElementById('plans'));lineUp(document.getElementById('steps'));
 }
 </script>
 </body>
