@@ -91,17 +91,52 @@ dialog::backdrop{background:rgba(14,14,15,.92)}
 .logos b{font-size:14px;font-weight:700;color:var(--taupe);margin-inline-end:8px}
 .brands .lead{color:var(--taupe2)}
 .ads{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-top:40px}
-.ads .clip:first-child{grid-row:span 2;display:flex;flex-direction:column}
-.ads .clip:first-child .frame{flex:1;aspect-ratio:auto;min-height:clamp(220px,30vw,420px)}
+.ads:not(.filt) .clip:first-child{grid-row:span 2;display:flex;flex-direction:column}
+.ads:not(.filt) .clip:first-child .frame{flex:1;aspect-ratio:auto;min-height:clamp(220px,30vw,420px)}
 .ads .frame{aspect-ratio:16/9;width:100%;background:var(--obs2);color:var(--stone);border:1px solid #2c2b2a}
-.ads .clip:first-child .frame{background:var(--stone);color:var(--obs);border:0}
-.ads .clip:nth-child(2) .frame{background:var(--taupe);color:var(--obs);border:0}
+.ads:not(.filt) .clip:first-child .frame{background:var(--stone);color:var(--obs);border:0}
+.ads:not(.filt) .clip:nth-child(2) .frame{background:var(--taupe);color:var(--obs);border:0}
 .ads .frame .what{font-size:clamp(20px,2.4vw,34px)}
 .ads .clip:not(:first-child) .frame .what{font-size:clamp(17px,1.6vw,22px)}
 .ads .meta span{color:var(--taupe)}
 .brands .clip.on .frame{box-shadow:0 0 0 2px var(--stone),0 0 40px 10px rgba(236,232,225,.5),0 0 110px 26px rgba(179,171,161,.3);animation:glow 2.2s ease-in-out infinite}
 .lb.wide{width:min(94vw,calc(82vh*16/9));aspect-ratio:16/9}
-@media(max-width:860px){.ads{grid-template-columns:minmax(0,1fr)}.ads .clip:first-child{grid-row:auto}.ads .clip:first-child .frame{aspect-ratio:16/9;min-height:0}}
+@media(max-width:860px){.ads{grid-template-columns:minmax(0,1fr)}.ads:not(.filt) .clip:first-child{grid-row:auto}.ads:not(.filt) .clip:first-child .frame{aspect-ratio:16/9;min-height:0}}
+/* chips */
+.logos .lbl{font-size:14px;font-weight:700;color:var(--taupe);margin-inline-end:4px}
+.logos{gap:10px 10px}
+.chip{font:inherit;font-size:clamp(15px,1.5vw,18px);font-weight:300;color:var(--taupe2);background:transparent;border:1px solid #2c2b2a;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.chip:hover{color:var(--stone);border-color:var(--taupe)}
+.chip[aria-pressed=true]{background:var(--stone);color:var(--obs);border-color:var(--stone);font-weight:500}
+.chip:focus-visible{outline:2px solid var(--taupe2);outline-offset:3px}
+.ads.filt{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));align-items:start}
+.ads.filt .clip:first-child{grid-row:auto;display:block}
+.ads.filt .clip.wide{grid-column:span 2}
+.ads.filt .frame{aspect-ratio:9/16;min-height:0}
+.ads.filt .clip.wide .frame{aspect-ratio:16/9}
+.ads.filt .frame .what{font-size:clamp(17px,1.6vw,22px)}
+.ads.swap{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+/* thumbnails */
+.th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.frame>:not(.th){position:relative;z-index:1}
+.frame.img{color:var(--stone)!important;background:var(--obs2)!important}
+.frame.img::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,14,15,.55),rgba(14,14,15,0) 32%,rgba(14,14,15,0) 55%,rgba(14,14,15,.8))}
+.frame.img .pl{background:rgba(14,14,15,.35)}
+/* living background */
+.aura{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.5;will-change:transform,opacity}
+.aura i:nth-child(1){left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgba(236,232,225,.13),rgba(236,232,225,0) 62%);animation:drift1 19s ease-in-out infinite alternate}
+.aura i:nth-child(2){right:-30vmax;top:10vh;background:radial-gradient(circle,rgba(138,129,120,.16),rgba(138,129,120,0) 62%);animation:drift2 23s ease-in-out infinite alternate}
+.aura i:nth-child(3){left:10vw;bottom:-40vmax;background:radial-gradient(circle,rgba(179,171,161,.14),rgba(179,171,161,0) 62%);animation:drift3 27s ease-in-out infinite alternate}
+.aura i:nth-child(4){right:5vw;bottom:-20vmax;width:45vmax;height:45vmax;background:radial-gradient(circle,rgba(236,232,225,.11),rgba(236,232,225,0) 62%);animation:pulse 9s ease-in-out infinite}
+@keyframes drift1{to{transform:translate(18vw,22vh) scale(1.15);opacity:.85}}
+@keyframes drift2{to{transform:translate(-22vw,30vh) scale(.9);opacity:.9}}
+@keyframes drift3{to{transform:translate(25vw,-25vh) scale(1.2);opacity:.8}}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.95}}
+@media(max-width:860px){.ads.filt .clip.wide{grid-column:auto}}
+@media(max-width:600px){.ads.filt{grid-template-columns:repeat(2,minmax(0,1fr))}.ads.filt .clip.wide{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.aura i{animation:none}.ads.swap{animation:none}}
 /* --- motion: cursor, scroll reveal, glow --- */
 .cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:50;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
 .cur{width:8px;height:8px;background:var(--taupe2);mix-blend-mode:difference}
@@ -132,6 +167,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 </style>
 </head>
 <body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="bar" id="bar"></div><div class="cur" id="cur"></div><div class="ring" id="ring"><span>PLAY</span></div>
 <nav><div class="wrap"><b>TNBNU MEDIA</b><a href="#brands">Brands</a><a href="#work">Reels</a><a href="#packages">Packages</a><a href="#process">Process</a><a class="cta" href="https://wa.me/254793635942">Book a call</a></div></nav>
 
@@ -150,7 +186,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 </div></header>
 
 <section class="band brands" id="brands"><div class="wrap">
-  <div class="logos"><b>Clients include</b><span>Elias Jewellers</span><span>11Motors</span><span>Pearl Mara</span><span>Keystone</span><span>Macaash</span></div>
+  <div class="logos" id="chips"></div>
   <div class="head"><h2>Brand campaigns</h2><p class="lead" style="margin:0">Ad films for jewellery, automotive and hospitality brands: cinematic pacing, colour and sound built to sell.</p></div>
   <div class="ads" id="ads"></div>
 </div></section>
@@ -190,16 +226,16 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 <script>
 {
 const clips=[
- {id:"1OtmhOjiKaGIZwAkwsgiD9rm6hMe9ubP1",who:"KYRA",what:"Audi review",kind:"Car review reel",f:"f3"},
- {id:"1caEosktOmZ4hFTq0R5ixQfSYFZu3I9Cj",who:"MACAASH",what:"The office",kind:"Brand reel",f:"f1"},
- {id:"1ofH8dUYqNjNqtwJ3HY3F_gj_6qmo6TDK",who:"KEYSTONE",what:"Vaping is wrong",kind:"Campaign film",f:"f2"},
- {id:"1P2QFZRYrjWIttnu13y0_7LGJg_GAPfg2",who:"MACAASH",what:"Brand story",kind:"Brand reel",f:"f3"},
- {id:"1DOXt1PWFvWWPfX4m6RQcBUsVPm_TDArN",who:"KEYSTONE",what:"Behind the scenes",kind:"Campaign BTS",f:"f1"}
+ {id:"1OtmhOjiKaGIZwAkwsgiD9rm6hMe9ubP1",b:"Kyra",who:"KYRA",what:"Audi review",kind:"Car review reel",f:"f3"},
+ {id:"1caEosktOmZ4hFTq0R5ixQfSYFZu3I9Cj",b:"Macaash",who:"MACAASH",what:"The office",kind:"Brand reel",f:"f1"},
+ {id:"1ofH8dUYqNjNqtwJ3HY3F_gj_6qmo6TDK",b:"Keystone",who:"KEYSTONE",what:"Vaping is wrong",kind:"Campaign film",f:"f2"},
+ {id:"1P2QFZRYrjWIttnu13y0_7LGJg_GAPfg2",b:"Macaash",who:"MACAASH",what:"Brand story",kind:"Brand reel",f:"f3"},
+ {id:"1DOXt1PWFvWWPfX4m6RQcBUsVPm_TDArN",b:"Keystone",who:"KEYSTONE",what:"Behind the scenes",kind:"Campaign BTS",f:"f1"}
 ];
 const ads=[
- {id:"10KOhA2gKq9epSF6pWhHbehVdRoivBEmQ",who:"ELIAS JEWELLERS",what:"Heart of the Ocean",kind:"Jewellery ad film"},
- {id:"13Sd25t-eNm95WbEcpnJUBEj30ZP6pQHC",who:"11MOTORS",what:"Lexus LX 600",kind:"Automotive film"},
- {id:"1tEPyPKedrbDrRXALrUQrv9YliEJReD5Y",who:"PEARL MARA",what:"A Story That Lives",kind:"Brand film"}
+ {id:"10KOhA2gKq9epSF6pWhHbehVdRoivBEmQ",b:"Elias Jewellers",wide:1,who:"ELIAS JEWELLERS",what:"Heart of the Ocean",kind:"Jewellery ad film"},
+ {id:"13Sd25t-eNm95WbEcpnJUBEj30ZP6pQHC",b:"11Motors",wide:1,who:"11MOTORS",what:"Lexus LX 600",kind:"Automotive film"},
+ {id:"1tEPyPKedrbDrRXALrUQrv9YliEJReD5Y",b:"Pearl Mara",wide:1,who:"PEARL MARA",what:"A Story That Lives",kind:"Brand film"}
 ];
 const plans=[
  {k:"Short-form",n:"Starter",p:300,f:["12 reels a month","Captions and music","Hook-first editing"]},
@@ -217,8 +253,21 @@ const steps=[
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pl='<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg></span>';
 const url=id=>`https://drive.google.com/file/d/${e(id)}/view`;
-const frame=c=>`<div class="frame ${c.f}"><span class="who">${e(c.who)}</span>${pl}<span class="what">${e(c.what)}</span></div>`;
-document.getElementById('ads').innerHTML=ads.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" data-wide="1" target="_blank" rel="noopener"><div class="frame"><span class="who">${e(c.who)}</span>${pl}<span class="what">${e(c.what)}</span></div><div class="meta">${e(c.kind)}</div></a>`).join('');
+const th=id=>`<img class="th" src="https://drive.google.com/thumbnail?id=${e(id)}&sz=w1000" alt="" loading="lazy" onload="this.parentNode.classList.add('img')" onerror="this.remove()">`;
+const frame=c=>`<div class="frame ${c.f||''}">${th(c.id)}<span class="who">${e(c.who)}</span>${pl}<span class="what">${e(c.what)}</span></div>`;
+const card=c=>`<a class="clip${c.wide?' wide':''}" href="${url(c.id)}" data-id="${e(c.id)}"${c.wide?' data-wide="1"':''} target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.kind)}</div></a>`;
+const grid=document.getElementById('ads'),chips=document.getElementById('chips');
+const brands=["Elias Jewellers","11Motors","Pearl Mara","Keystone","Macaash","Kyra"];
+chips.innerHTML='<span class="lbl">Clients include</span><button class="chip" aria-pressed="true" data-b="">All campaigns</button>'+brands.map(b=>`<button class="chip" aria-pressed="false" data-b="${e(b)}">${e(b)}</button>`).join('');
+const show=b=>{
+  const list=b?ads.concat(clips).filter(c=>c.b===b):ads;
+  grid.className='ads'+(b?' filt':'');
+  grid.innerHTML=list.map(card).join('');
+  grid.classList.remove('swap');void grid.offsetWidth;grid.classList.add('swap');
+  chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.b===b)));
+};
+chips.addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(c)show(c.dataset.b)});
+show('');
 document.getElementById('hero').innerHTML=clips.slice(0,3).map(c=>`<a href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener" aria-label="Watch ${e(c.who)} ${e(c.what)}">${frame(c)}</a>`).join('');
 document.getElementById('clips').innerHTML=clips.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.who.charAt(0)+c.who.slice(1).toLowerCase())} · ${e(c.what)}<span>${e(c.kind)}</span></div></a>`).join('');
 document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}"><span class="kind">${e(p.k)}</span><h3>${e(p.n)}</h3><div class="price">$${p.p}<small> / month</small></div><ul>${p.f.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('');
