@@ -86,6 +86,22 @@ dialog::backdrop{background:rgba(14,14,15,.92)}
 .lb{width:min(92vw,calc(86vh*9/16));aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}
 .lb iframe{width:100%;height:100%;border:0}
 .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--stone);color:var(--obs);font:700 22px Manrope,sans-serif;cursor:pointer}
+.brands{background:var(--obs);color:var(--stone);padding-top:0}
+.logos{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;padding:28px 0 clamp(36px,5vw,64px);border-top:1px solid #2c2b2a;color:var(--taupe2);font-size:clamp(17px,1.8vw,22px);font-weight:300;letter-spacing:.02em}
+.logos b{font-size:14px;font-weight:700;color:var(--taupe);margin-inline-end:8px}
+.brands .lead{color:var(--taupe2)}
+.ads{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-top:40px}
+.ads .clip:first-child{grid-row:span 2;display:flex;flex-direction:column}
+.ads .clip:first-child .frame{flex:1;aspect-ratio:auto;min-height:clamp(220px,30vw,420px)}
+.ads .frame{aspect-ratio:16/9;width:100%;background:var(--obs2);color:var(--stone);border:1px solid #2c2b2a}
+.ads .clip:first-child .frame{background:var(--stone);color:var(--obs);border:0}
+.ads .clip:nth-child(2) .frame{background:var(--taupe);color:var(--obs);border:0}
+.ads .frame .what{font-size:clamp(20px,2.4vw,34px)}
+.ads .clip:not(:first-child) .frame .what{font-size:clamp(17px,1.6vw,22px)}
+.ads .meta span{color:var(--taupe)}
+.brands .clip.on .frame{box-shadow:0 0 0 2px var(--stone),0 0 40px 10px rgba(236,232,225,.5),0 0 110px 26px rgba(179,171,161,.3);animation:glow 2.2s ease-in-out infinite}
+.lb.wide{width:min(94vw,calc(82vh*16/9));aspect-ratio:16/9}
+@media(max-width:860px){.ads{grid-template-columns:minmax(0,1fr)}.ads .clip:first-child{grid-row:auto}.ads .clip:first-child .frame{aspect-ratio:16/9;min-height:0}}
 /* --- motion: cursor, scroll reveal, glow --- */
 .cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:50;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
 .cur{width:8px;height:8px;background:var(--taupe2);mix-blend-mode:difference}
@@ -117,13 +133,13 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 </head>
 <body>
 <div class="bar" id="bar"></div><div class="cur" id="cur"></div><div class="ring" id="ring"><span>PLAY</span></div>
-<nav><div class="wrap"><b>TNBNU MEDIA</b><a href="#work">Work</a><a href="#packages">Packages</a><a href="#process">Process</a><a class="cta" href="https://wa.me/254793635942">Book a call</a></div></nav>
+<nav><div class="wrap"><b>TNBNU MEDIA</b><a href="#brands">Brands</a><a href="#work">Reels</a><a href="#packages">Packages</a><a href="#process">Process</a><a class="cta" href="https://wa.me/254793635942">Book a call</a></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
     <h1>Short-form edits that <b>stop the scroll</b></h1>
     <p>TNBNU Media is a video editing studio in Kenya. We edit reels and video ads for creators and brands on simple monthly plans, so you post consistently and never think about editing.</p>
-    <div class="btns"><a class="btn" href="#work">Watch the work</a><a class="btn ghost" href="#packages">See packages</a></div>
+    <div class="btns"><a class="btn" href="#brands">Watch the work</a><a class="btn ghost" href="#packages">See packages</a></div>
     <div class="facts">
       <div><strong>400+</strong><span>reels edited</span></div>
       <div><strong>48h</strong><span>first-draft turnaround</span></div>
@@ -133,8 +149,14 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
   <div class="reel" id="hero"></div>
 </div></header>
 
+<section class="band brands" id="brands"><div class="wrap">
+  <div class="logos"><b>Clients include</b><span>Elias Jewellers</span><span>11Motors</span><span>Pearl Mara</span><span>Keystone</span><span>Macaash</span></div>
+  <div class="head"><h2>Brand campaigns</h2><p class="lead" style="margin:0">Ad films for jewellery, automotive and hospitality brands: cinematic pacing, colour and sound built to sell.</p></div>
+  <div class="ads" id="ads"></div>
+</div></section>
+
 <section class="band" id="work"><div class="wrap">
-  <div class="head"><h2>Selected work</h2><p class="lead" style="margin:0">Brand reels, reviews and campaigns. Hook in the first second, tight pacing, captions that work with the sound off.</p></div>
+  <div class="head"><h2>Short-form reels</h2><p class="lead" style="margin:0">Brand reels, reviews and campaigns. Hook in the first second, tight pacing, captions that work with the sound off.</p></div>
   <div class="work" id="clips"></div>
 </div></section>
 
@@ -174,6 +196,11 @@ const clips=[
  {id:"1P2QFZRYrjWIttnu13y0_7LGJg_GAPfg2",who:"MACAASH",what:"Brand story",kind:"Brand reel",f:"f3"},
  {id:"1DOXt1PWFvWWPfX4m6RQcBUsVPm_TDArN",who:"KEYSTONE",what:"Behind the scenes",kind:"Campaign BTS",f:"f1"}
 ];
+const ads=[
+ {id:"10KOhA2gKq9epSF6pWhHbehVdRoivBEmQ",who:"ELIAS JEWELLERS",what:"Heart of the Ocean",kind:"Jewellery ad film"},
+ {id:"13Sd25t-eNm95WbEcpnJUBEj30ZP6pQHC",who:"11MOTORS",what:"Lexus LX 600",kind:"Automotive film"},
+ {id:"1tEPyPKedrbDrRXALrUQrv9YliEJReD5Y",who:"PEARL MARA",what:"A Story That Lives",kind:"Brand film"}
+];
 const plans=[
  {k:"Short-form",n:"Starter",p:300,f:["12 reels a month","Captions and music","Hook-first editing"]},
  {k:"Short-form",n:"Growth",p:500,f:["20 reels a month","Animated captions","B-roll and sound design","Hook rewrites"]},
@@ -191,11 +218,12 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'
 const pl='<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg></span>';
 const url=id=>`https://drive.google.com/file/d/${e(id)}/view`;
 const frame=c=>`<div class="frame ${c.f}"><span class="who">${e(c.who)}</span>${pl}<span class="what">${e(c.what)}</span></div>`;
+document.getElementById('ads').innerHTML=ads.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" data-wide="1" target="_blank" rel="noopener"><div class="frame"><span class="who">${e(c.who)}</span>${pl}<span class="what">${e(c.what)}</span></div><div class="meta">${e(c.kind)}</div></a>`).join('');
 document.getElementById('hero').innerHTML=clips.slice(0,3).map(c=>`<a href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener" aria-label="Watch ${e(c.who)} ${e(c.what)}">${frame(c)}</a>`).join('');
 document.getElementById('clips').innerHTML=clips.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.who.charAt(0)+c.who.slice(1).toLowerCase())} · ${e(c.what)}<span>${e(c.kind)}</span></div></a>`).join('');
 document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}"><span class="kind">${e(p.k)}</span><h3>${e(p.n)}</h3><div class="price">$${p.p}<small> / month</small></div><ul>${p.f.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('');
 const lb=document.getElementById('lb'),vf=document.getElementById('vf');
-document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-id]');if(!a)return;ev.preventDefault();document.querySelectorAll('a[data-id]').forEach(x=>x.classList.toggle('on',x.dataset.id===a.dataset.id));vf.src=`https://drive.google.com/file/d/${a.dataset.id}/preview`;lb.showModal()});
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-id]');if(!a)return;ev.preventDefault();document.querySelectorAll('a[data-id]').forEach(x=>x.classList.toggle('on',x.dataset.id===a.dataset.id));vf.parentElement.classList.toggle('wide',!!a.dataset.wide);vf.src=`https://drive.google.com/file/d/${a.dataset.id}/preview`;lb.showModal()});
 document.getElementById('x').onclick=()=>lb.close();
 lb.addEventListener('close',()=>{vf.src='about:blank'});
 lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
