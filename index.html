@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://work.tnbnu.media/og.jpg">
 <meta name="theme-color" content="#0e0e0f">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="A one-page portfolio for a video editing studio that edits short-form reels, TikToks, Shorts and video ads on monthly retainers. Visitors watch selected client edits, compare five monthly packages with prices, see the process and get in touch. Minimal, premium design in stone white, taupe grey and obsidian black, like a creative studio or editor's showreel site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
@@ -37,7 +38,14 @@ h3{font-size:20px}
 .wrap{max-width:1240px;margin:0 auto}
 nav{position:sticky;top:0;z-index:5;background:var(--obs);color:var(--stone);padding:14px max(5vw,16px);border-bottom:1px solid #222}
 nav .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-nav b{font-weight:800;letter-spacing:.12em;margin-inline-end:auto}
+nav b{font-weight:800;letter-spacing:.12em}
+nav a.brand{display:flex;align-items:center;gap:12px;margin-inline-end:auto;color:var(--stone);padding:0}
+nav a.brand img{height:34px;width:auto;display:block;transition:transform .4s}
+nav a.brand:hover img{transform:rotate(-8deg)}
+nav a.brand:hover{text-shadow:none}
+.flogo{height:26px;width:auto;vertical-align:middle;margin-inline-end:12px;opacity:.9}
+@media(prefers-reduced-motion:reduce){nav a.brand img{transition:none}}
+@media(max-width:480px){nav .wrap{gap:10px;flex-wrap:nowrap}nav a.brand{gap:8px}nav a.brand img{height:28px}nav b{font-size:13px;letter-spacing:.08em;white-space:nowrap}nav a.cta{padding:9px 14px;font-size:13px;white-space:nowrap}}
 nav a{text-decoration:none;font-size:15px;color:var(--taupe2);padding:10px 0}
 nav a:hover{color:var(--stone)}
 nav a.cta{color:var(--obs);background:var(--stone);padding:10px 18px;border-radius:999px;font-weight:700}
@@ -207,7 +215,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 @keyframes pop{from{transform:scale(.86);opacity:0}}
 @media(hover:none),(pointer:coarse){.cur,.ring{display:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.clip.on .frame,.reel a.on .frame{animation:none}.lb{animation:none}.cur,.ring,.bar{display:none}}
-@media(max-width:860px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav a:not(.cta){display:none}}
+@media(max-width:860px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav a:not(.cta):not(.brand){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clip .frame{transition:none}.clip:hover .frame{transform:none}}
 .agency{background:var(--obs);color:var(--stone)}
 .agency h2 b{font-weight:800}
@@ -226,10 +234,10 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 @media(max-width:600px){.perks{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="bar" id="bar"></div><div class="cur" id="cur"></div><div class="ring" id="ring"><span>PLAY</span></div>
-<nav><div class="wrap"><b>TNBNU MEDIA</b><a href="#brands">Campaigns</a><a href="#work">Short-form</a><a href="#agencies">Agencies</a><a href="#packages">Retainers</a><a href="#process">Process</a><a class="cta" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Request a test edit</a></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top" aria-label="TNBNU Media, back to top"><img src="logo.png" alt="" width="36" height="34"><b>TNBNU MEDIA</b></a><a href="#brands">Campaigns</a><a href="#work">Short-form</a><a href="#agencies">Agencies</a><a href="#packages">Retainers</a><a href="#process">Process</a><a class="cta" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Request a test edit</a></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
@@ -296,7 +304,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 </div></section>
 
 <dialog id="lb"><button class="x" id="x" aria-label="Close video">×</button><div class="lb"><iframe id="vf" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe></div></dialog>
-<footer><div class="wrap">TNBNU Media Ltd · Post-production studio · Nairobi, Kenya · Serving clients worldwide</div></footer>
+<footer><div class="wrap"><img class="flogo" src="logo.png" alt="TNBNU Media logo" width="28" height="26">TNBNU Media Ltd · Post-production studio · Nairobi, Kenya · Serving clients worldwide</div></footer>
 
 <script>
 {
