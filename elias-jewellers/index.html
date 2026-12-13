@@ -83,6 +83,11 @@ a:focus-visible{outline:2px solid var(--taupe2);outline-offset:3px}
 .gstack .g img{aspect-ratio:16/9;height:auto}
 .gallery .g.wide+.gpair{margin-top:28px}
 @media(max-width:760px){.gpair{grid-template-columns:minmax(0,1fr)}.g.tall img{aspect-ratio:1281/1400;flex:none}}
+.nextcase{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;padding:24px 28px;border:1px solid var(--line);border-radius:20px;text-decoration:none;transition:box-shadow .3s,border-color .3s}
+.nextcase:hover{border-color:var(--taupe);box-shadow:0 0 0 1px var(--taupe2),0 0 40px 6px rgba(236,232,225,.12)}
+.nextcase .t{font-size:clamp(18px,2vw,24px);font-weight:300}
+.nextcase .go{font-weight:700}
+@media(max-width:760px){.nextcase{grid-template-columns:minmax(0,1fr);gap:8px}}
 footer{background:var(--obs);color:var(--taupe);padding:22px max(5vw,16px);font-size:14px;border-top:1px solid #222;position:relative;z-index:1}
 footer img{height:26px;width:auto;vertical-align:middle;margin-inline-end:12px;opacity:.9}
 .aura{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
@@ -166,6 +171,10 @@ footer img{height:26px;width:auto;vertical-align:middle;margin-inline-end:12px;o
     <div><dt>Photography</dt><dd>TNBNU Media</dd></div>
     <div><dt>Client</dt><dd>Elias Jewellers</dd></div>
   </dl>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <a class="nextcase rv" href="../11motors/"><span class="eyebrow">Next case study</span><span class="t">Me and My Friend · 11Motors</span><span class="go">Read →</span></a>
 </div></section>
 
 <section class="band"><div class="wrap next">
