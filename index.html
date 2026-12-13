@@ -258,6 +258,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 @media(max-width:560px){.crow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.crow .frame .what{font-size:15px}.chead .csl{margin-left:0}}
 @media(min-width:900px){.groups{gap:0}.cgroup{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:32px 0;border-top:1px solid rgba(138,129,120,.35)}.cgroup:last-child{border-bottom:1px solid rgba(138,129,120,.35)}.chead{display:block;border:0;margin:0;padding:0}.chead h3{margin-bottom:10px}.chead .cnt{display:block;margin-bottom:18px}.chead .csl{margin:0}.crow{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
 .crow .frame{box-shadow:inset 0 0 0 1px rgba(138,129,120,.5)}
+.crow .clip[data-wide]{grid-column:span 2}.crow .clip[data-wide] .frame{aspect-ratio:16/9}
 </style>
 <script src="loader.js"></script>
 </head>
@@ -352,7 +353,11 @@ const clips=[
  {id:"1P2QFZRYrjWIttnu13y0_7LGJg_GAPfg2",b:"Macaash",who:"MACAASH",what:"Brand story",kind:"Brand reel",f:"f3"},
  {id:"1DOXt1PWFvWWPfX4m6RQcBUsVPm_TDArN",b:"Keystone",who:"KEYSTONE",what:"Behind the scenes",kind:"Campaign behind the scenes",f:"f1"},
  {id:"1irO8pK1jWYykXZNGhZluYJ46rcKEI0_J",b:"Elias Jewellers",who:"ELIAS JEWELLERS",what:"Showcase",kind:"Jewellery showcase",f:"f2"},
- {id:"1_ZnoyK-6JMZ0zvdl4s5bkjE_T9DgYjG4",b:"Keystone",who:"KEYSTONE",what:"A dentist and a mother",kind:"Client experience",f:"f3"}
+ {id:"1_ZnoyK-6JMZ0zvdl4s5bkjE_T9DgYjG4",b:"Keystone",who:"KEYSTONE",what:"A dentist and a mother",kind:"Client experience",f:"f3"},
+ {id:"15bp3NKRS43a0MBUD1-ggE0xNQdBkexv0",b:"Kyra",who:"KYRA",what:"SVR",kind:"Automotive reel",f:"f1"},
+ {id:"1wvOBcLUm8YwQjg3Fg67bePlv33Zu8Lyq",b:"Macaash",who:"MACAASH",what:"Brand reel",kind:"Brand reel",f:"f2"},
+ {id:"1NuwQ2IKuwesb9RQI_LBueVZeddMEiT0g",b:"11Motors",who:"11MOTORS",wide:1,what:"Lexus LX 600",kind:"Brand film, YouTube version",f:"f3"},
+ {id:"1VP7hplUfkxJfpxCrMjU0-fQuUYiGGRZO",b:"11Motors",who:"11MOTORS",what:"Audi SQ5",kind:"Vehicle showcase",f:"f1"}
 ];
 const ads=[
  {id:"10KOhA2gKq9epSF6pWhHbehVdRoivBEmQ",b:"Elias Jewellers",wide:1,who:"ELIAS JEWELLERS",what:"Heart of the Ocean",kind:"Jewellery ad film"},
