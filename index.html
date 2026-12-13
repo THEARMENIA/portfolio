@@ -218,6 +218,12 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 @media(max-width:860px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav a:not(.cta):not(.brand){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clip .frame{transition:none}.clip:hover .frame{transform:none}}
 .studio h2 b{font-weight:800}
+.case{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;margin-top:28px;padding:22px 28px;border:1px solid #2c2b2a;border-radius:20px;text-decoration:none;color:var(--stone);transition:box-shadow .3s,border-color .3s}
+.case:hover{border-color:var(--taupe);box-shadow:0 0 0 1px var(--taupe2),0 0 40px 6px rgba(236,232,225,.12)}
+.case .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--taupe)}
+.case .t{font-size:18px;font-weight:300}
+.case .go{font-weight:700;white-space:nowrap}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr);gap:8px}}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .pillar{border-top:1px solid var(--line);padding:22px 8px 8px 0;border-radius:0}
 .pillar .n{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--taupe)}
@@ -263,6 +269,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
   <div class="logos" id="chips"></div>
   <div class="head"><h2>Selected campaigns</h2><p class="lead" style="margin:0">Advertising films for jewellery, automotive, hospitality and real estate brands, finished with deliberate pacing, colour grading and sound design.</p></div>
   <div class="ads" id="ads"></div>
+  <a class="case spot" href="elias-jewellers/"><span class="k">Case study</span><span class="t">Heart of the Ocean: a launch film shot in natural light on location in Zanzibar for Elias Jewellers</span><span class="go">Read the case study →</span></a>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
