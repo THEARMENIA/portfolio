@@ -246,6 +246,18 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 @media(max-width:960px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.perks{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){nav .wrap{flex-wrap:wrap!important;row-gap:8px!important}nav .wrap::before{content:"";order:2;flex-basis:100%;height:0}nav .wrap>a:not(.cta):not(.brand){display:inline-block!important;order:3;font-size:14px;padding:2px 0;margin-right:16px;color:#b3aba1}nav .wrap>a[aria-current]{color:#ece8e1}}
+.groups{margin-top:44px;display:grid;gap:56px}
+.chead{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid rgba(138,129,120,.35)}
+.chead h3{font-size:clamp(24px,2.8vw,34px);font-weight:300;letter-spacing:-.01em;margin:0}
+.chead .cnt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);font-weight:700}
+.chead .csl{margin-left:auto;font-weight:700;text-decoration:none;color:inherit}
+.chead .csl:hover{text-decoration:underline}
+.crow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:18px;align-items:start}
+.crow .clip.wide{grid-column:span 2}
+.crow .clip.wide .frame{aspect-ratio:16/9}
+@media(max-width:560px){.crow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.crow .frame .what{font-size:15px}.chead .csl{margin-left:0}}
+@media(min-width:900px){.groups{gap:0}.cgroup{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:32px 0;border-top:1px solid rgba(138,129,120,.35)}.cgroup:last-child{border-bottom:1px solid rgba(138,129,120,.35)}.chead{display:block;border:0;margin:0;padding:0}.chead h3{margin-bottom:10px}.chead .cnt{display:block;margin-bottom:18px}.chead .csl{margin:0}.crow{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+.crow .frame{box-shadow:inset 0 0 0 1px rgba(138,129,120,.5)}
 </style>
 <script src="loader.js"></script>
 </head>
@@ -276,8 +288,8 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="head"><h2>Short-form content</h2><p class="lead" style="margin:0">Brand reels, product reviews and campaign content, edited for retention: a strong opening, measured pacing and captions designed for silent viewing.</p></div>
-  <div class="work" id="clips"></div>
+  <div class="head"><h2>Work by client</h2><p class="lead" style="margin:0">Brand films, reels, product reviews and campaign content, grouped by the brands we work with. Every edit is built for retention: a strong opening, measured pacing and captions designed for silent viewing.</p></div>
+  <div class="groups" id="clips"></div>
 </div></section>
 
 <section class="band studio" id="studio"><div class="wrap">
@@ -379,7 +391,10 @@ const show=b=>{
 };
 show('');
 document.getElementById('hero').innerHTML=clips.slice(0,3).map(c=>`<a href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener" aria-label="Watch ${e(c.who)} ${e(c.what)}">${frame(c)}</a>`).join('');
-document.getElementById('clips').innerHTML=clips.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.who.charAt(0)+c.who.slice(1).toLowerCase())} · ${e(c.what)}<span>${e(c.kind)}</span></div></a>`).join('');
+const groups=[["Elias Jewellers","elias-jewellers/"],["11Motors","11motors/"],["Shukran Palace","shukran-palace/"],["Pearl Mara"],["Keystone"],["Macaash"],["Kyra"]];
+document.getElementById('clips').innerHTML=groups.map(([b,cs],gi)=>{const items=ads.concat(clips).filter(c=>c.b===b);if(!items.length)return'';
+ const cards=items.map((c,i)=>`<a class="clip${c.wide?' wide':''}" href="${url(c.id)}" data-id="${e(c.id)}"${c.wide?' data-wide="1"':''} target="_blank" rel="noopener">${frame(Object.assign({f:['f1','f2','f3'][(gi+i)%3]},c))}<div class="meta">${e(c.what)}<span>${e(c.kind)}</span></div></a>`).join('');
+ return `<div class="cgroup"><div class="chead"><h3>${e(b)}</h3><span class="cnt">${items.length} ${items.length>1?'videos':'video'}</span>${cs?`<a class="csl" href="${cs}">Case study →</a>`:''}</div><div class="crow">${cards}</div></div>`}).join('');
 document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan spot${p.top?' top':''}"><i class="dot"></i><i class="seg"></i><span class="kind">${e(p.k)}</span><h3>${e(p.n)}</h3><div class="price">$${p.p}<small> / month</small></div><ul>${p.f.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('');
 const lb=document.getElementById('lb'),vf=document.getElementById('vf');
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-id]');if(!a)return;ev.preventDefault();document.querySelectorAll('a[data-id]').forEach(x=>x.classList.toggle('on',x.dataset.id===a.dataset.id));vf.parentElement.classList.toggle('wide',!!a.dataset.wide);vf.src=`https://drive.google.com/file/d/${a.dataset.id}/preview`;lb.showModal()});
