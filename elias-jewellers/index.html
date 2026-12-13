@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="TNBNU Media">
 <meta property="og:title" content="Heart of the Ocean · Elias Jewellers case study">
 <meta property="og:description" content="A launch film for a signature tanzanite piece, shot in natural light on location in Zanzibar.">
-<meta property="og:image" content="https://work.tnbnu.media/og.jpg">
+<meta property="og:image" content="https://work.tnbnu.media/elias-jewellers/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e0e0f">
 <link rel="icon" href="../favicon.png" type="image/png">
@@ -69,6 +69,20 @@ a:focus-visible{outline:2px solid var(--taupe2);outline-offset:3px}
 .next h2 b{font-weight:800}
 .next p{color:var(--taupe2);margin:12px 0 0;max-width:34em}
 .next .btns{display:flex;gap:12px;flex-wrap:wrap}
+.gallery .ghead{margin-bottom:32px}
+.gallery h2{font-size:clamp(30px,4vw,48px);font-weight:300;margin-top:12px}
+.gallery h2 b{font-weight:800}
+.g{margin:0}
+.g img{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px;background:var(--obs2)}
+.g figcaption{font-size:14px;color:var(--taupe);margin-top:10px}
+.g.wide img{aspect-ratio:16/9;height:auto}
+.gpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:28px 0}
+.g.tall{display:flex;flex-direction:column}
+.g.tall img{flex:1;min-height:0}
+.gstack{display:grid;gap:18px}
+.gstack .g img{aspect-ratio:16/9;height:auto}
+.gallery .g.wide+.gpair{margin-top:28px}
+@media(max-width:760px){.gpair{grid-template-columns:minmax(0,1fr)}.g.tall img{aspect-ratio:1281/1400;flex:none}}
 footer{background:var(--obs);color:var(--taupe);padding:22px max(5vw,16px);font-size:14px;border-top:1px solid #222;position:relative;z-index:1}
 footer img{height:26px;width:auto;vertical-align:middle;margin-inline-end:12px;opacity:.9}
 .aura{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
@@ -126,6 +140,19 @@ footer img{height:26px;width:auto;vertical-align:middle;margin-inline-end:12px;o
     <p>Heart of the Ocean became the face of the launch. The film was displayed on screens at airports, including in Zanzibar, putting the campaign in front of travellers arriving on the island.</p>
     <p>The client&#39;s response set the bar for every project since.</p>
   </div></div>
+</div></section>
+
+<section class="band gallery"><div class="wrap">
+  <div class="ghead rv"><span class="eyebrow">From the shoot</span><h2>Lit by the sun, <b>nothing else</b></h2></div>
+  <figure class="g wide rv"><img src="img/beach.jpg" alt="Model in white on a Zanzibar beach wearing the Heart of the Ocean tanzanite pendant" width="1920" height="1080" loading="lazy"><figcaption>The shoreline, Zanzibar</figcaption></figure>
+  <div class="gpair">
+    <figure class="g tall rv"><img src="img/pendant.jpg" alt="The heart-shaped tanzanite pendant and matching ring in late-afternoon sunlight" width="1281" height="1400" loading="lazy"><figcaption>Heart of the Ocean in natural light</figcaption></figure>
+    <div class="gstack">
+      <figure class="g rv"><img src="img/detail.jpg" alt="Close-up of the tanzanite pendant and ring" width="1920" height="1080" loading="lazy"><figcaption>Detail: pendant and ring</figcaption></figure>
+      <figure class="g rv"><img src="img/interior.jpg" alt="Model in profile against a blue interior wall" width="1920" height="1080" loading="lazy"><figcaption>Interior scene, lit by window light</figcaption></figure>
+    </div>
+  </div>
+  <figure class="g wide rv"><img src="img/onset.jpg" alt="TNBNU Media camera operator filming on a gimbal on a Zanzibar veranda" width="2000" height="1125" loading="lazy"><figcaption>Behind the camera, on set in Zanzibar</figcaption></figure>
 </div></section>
 
 <section class="band quote"><div class="wrap">
