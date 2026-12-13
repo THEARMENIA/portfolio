@@ -113,7 +113,7 @@ dialog::backdrop{background:rgba(14,14,15,.92)}
 .logos b{font-size:14px;font-weight:700;color:var(--taupe);margin-inline-end:8px}
 .brands .lead{color:var(--taupe2)}
 .ads{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-top:40px}
-.ads:not(.filt) .clip:first-child{grid-row:span 2;display:flex;flex-direction:column}
+.ads:not(.filt) .clip:first-child{grid-row:span 3;display:flex;flex-direction:column}
 .ads:not(.filt) .clip:first-child .frame{flex:1;aspect-ratio:auto;min-height:clamp(220px,30vw,420px)}
 .ads .frame{aspect-ratio:16/9;width:100%;background:var(--obs2);color:var(--stone);border:1px solid #2c2b2a}
 .ads:not(.filt) .clip:first-child .frame{background:var(--stone);color:var(--obs);border:0}
@@ -217,6 +217,12 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.clip.on .frame,.reel a.on .frame{animation:none}.lb{animation:none}.cur,.ring,.bar{display:none}}
 @media(max-width:860px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav a:not(.cta):not(.brand){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clip .frame{transition:none}.clip:hover .frame{transform:none}}
+.studio h2 b{font-weight:800}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.pillar{border-top:1px solid var(--line);padding:22px 8px 8px 0;border-radius:0}
+.pillar .n{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--taupe)}
+.pillar p{margin:10px 0 0;color:var(--mut);font-size:16px}
+@media(max-width:760px){.pillars{grid-template-columns:minmax(0,1fr)}}
 .agency{background:var(--obs);color:var(--stone)}
 .agency h2 b{font-weight:800}
 .agency .lead{color:var(--taupe2)}
@@ -242,7 +248,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 <header class="band hero"><div class="wrap">
   <div>
     <h1>Considered <span style="white-space:nowrap">post-production</span> for <b>brands and agencies</b></h1>
-    <p>TNBNU Media is a post-production studio based in Nairobi. We edit short-form content, advertising and brand films for clients worldwide, delivered on a clear monthly retainer so your output stays consistent.</p>
+    <p>TNBNU Media is a Nairobi-based studio that works behind the camera as well as in the edit. We understand footage from the moment it is captured, and deliver short-form content, advertising and brand films for clients worldwide on a clear monthly retainer.</p>
     <div class="btns"><a class="btn" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Request a test edit</a><a class="btn ghost" href="#brands">View our work</a></div>
     <div class="facts">
       <div><strong>400+</strong><span>short-form edits delivered</span></div>
@@ -255,13 +261,22 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 
 <section class="band brands" id="brands"><div class="wrap">
   <div class="logos" id="chips"></div>
-  <div class="head"><h2>Selected campaigns</h2><p class="lead" style="margin:0">Advertising films for jewellery, automotive and hospitality brands, finished with deliberate pacing, colour grading and sound design.</p></div>
+  <div class="head"><h2>Selected campaigns</h2><p class="lead" style="margin:0">Advertising films for jewellery, automotive, hospitality and real estate brands, finished with deliberate pacing, colour grading and sound design.</p></div>
   <div class="ads" id="ads"></div>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
   <div class="head"><h2>Short-form content</h2><p class="lead" style="margin:0">Brand reels, product reviews and campaign content, edited for retention: a strong opening, measured pacing and captions designed for silent viewing.</p></div>
   <div class="work" id="clips"></div>
+</div></section>
+
+<section class="band studio" id="studio"><div class="wrap">
+  <div class="head"><h2>Behind the camera, <b>and in the edit</b></h2><p class="lead" style="margin:0">Our team does not only edit. We also direct and shoot campaigns ourselves, and that experience on set shapes every edit we deliver: we see what the director intended, we know where the strongest moments are, and we can recover footage when a shoot does not go to plan.</p></div>
+  <div class="pillars">
+    <div class="pillar spot"><span class="n">On set</span><p>Hands-on production experience across advertising, automotive, jewellery, hospitality and real estate shoots.</p></div>
+    <div class="pillar spot"><span class="n">In the edit</span><p>More than 400 short-form edits and a body of brand films, crafted with deliberate pacing, colour and sound.</p></div>
+    <div class="pillar spot"><span class="n">Built on trust</span><p>We treat your footage, your clients and your deadlines with the same care we expect on our own productions.</p></div>
+  </div>
 </div></section>
 
 <section class="band agency" id="agencies"><div class="wrap">
@@ -313,12 +328,15 @@ const clips=[
  {id:"1caEosktOmZ4hFTq0R5ixQfSYFZu3I9Cj",b:"Macaash",who:"MACAASH",what:"The office",kind:"Brand reel",f:"f1"},
  {id:"1ofH8dUYqNjNqtwJ3HY3F_gj_6qmo6TDK",b:"Keystone",who:"KEYSTONE",what:"Vaping is wrong",kind:"Campaign film",f:"f2"},
  {id:"1P2QFZRYrjWIttnu13y0_7LGJg_GAPfg2",b:"Macaash",who:"MACAASH",what:"Brand story",kind:"Brand reel",f:"f3"},
- {id:"1DOXt1PWFvWWPfX4m6RQcBUsVPm_TDArN",b:"Keystone",who:"KEYSTONE",what:"Behind the scenes",kind:"Campaign behind the scenes",f:"f1"}
+ {id:"1DOXt1PWFvWWPfX4m6RQcBUsVPm_TDArN",b:"Keystone",who:"KEYSTONE",what:"Behind the scenes",kind:"Campaign behind the scenes",f:"f1"},
+ {id:"1irO8pK1jWYykXZNGhZluYJ46rcKEI0_J",b:"Elias Jewellers",who:"ELIAS JEWELLERS",what:"Showcase",kind:"Jewellery showcase",f:"f2"},
+ {id:"1_ZnoyK-6JMZ0zvdl4s5bkjE_T9DgYjG4",b:"",who:"DENTAL CLINIC",what:"How being a dentist",kind:"Healthcare reel",f:"f3"}
 ];
 const ads=[
  {id:"10KOhA2gKq9epSF6pWhHbehVdRoivBEmQ",b:"Elias Jewellers",wide:1,who:"ELIAS JEWELLERS",what:"Heart of the Ocean",kind:"Jewellery ad film"},
  {id:"13Sd25t-eNm95WbEcpnJUBEj30ZP6pQHC",b:"11Motors",wide:1,who:"11MOTORS",what:"Lexus LX 600",kind:"Automotive film"},
- {id:"1tEPyPKedrbDrRXALrUQrv9YliEJReD5Y",b:"Pearl Mara",wide:1,who:"PEARL MARA",what:"A Story That Lives",kind:"Brand film"}
+ {id:"1tEPyPKedrbDrRXALrUQrv9YliEJReD5Y",b:"Pearl Mara",wide:1,who:"PEARL MARA",what:"A Story That Lives",kind:"Brand film"},
+ {id:"1BK5jfwxmlkoOVigO-W0hkF964l2RyB5r",b:"Shukran Palace",wide:1,who:"SHUKRAN PALACE",what:"Property film",kind:"Real estate film"}
 ];
 const plans=[
  {k:"Short-form",n:"Starter",p:300,f:["12 short-form edits per month","Captions and music selection","Retention-focused editing"]},
@@ -336,11 +354,11 @@ const steps=[
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pl='<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg></span>';
 const url=id=>`https://drive.google.com/file/d/${e(id)}/view`;
-const th=id=>`<img class="th" src="https://drive.google.com/thumbnail?id=${e(id)}&sz=w1000" alt="" loading="lazy" onload="this.parentNode.classList.add('img')" onerror="this.remove()">`;
+const th=id=>`<img class="th" src="https://drive.google.com/thumbnail?id=${e(id)}&sz=w1000" alt="" loading="lazy" onload="this.parentNode.classList.add('img');const a=this.closest('a');if(a){if(this.naturalWidth>this.naturalHeight)a.dataset.wide='1';else delete a.dataset.wide}" onerror="this.remove()">`;
 const frame=c=>`<div class="frame ${c.f||''}">${th(c.id)}<span class="who">${e(c.who)}</span>${pl}<span class="what">${e(c.what)}</span></div>`;
 const card=c=>`<a class="clip${c.wide?' wide':''}" href="${url(c.id)}" data-id="${e(c.id)}"${c.wide?' data-wide="1"':''} target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.kind)}</div></a>`;
 const grid=document.getElementById('ads'),chips=document.getElementById('chips');
-const brands=["Elias Jewellers","11Motors","Pearl Mara","Keystone","Macaash","Kyra"];
+const brands=["Elias Jewellers","11Motors","Pearl Mara","Shukran Palace","Keystone","Macaash","Kyra"];
 chips.innerHTML='<span class="lbl">Clients include</span><button class="chip" aria-pressed="true" data-b="">All campaigns</button>'+brands.map(b=>`<button class="chip" aria-pressed="false" data-b="${e(b)}">${e(b)}</button>`).join('');
 const show=b=>{
   const list=b?ads.concat(clips).filter(c=>c.b===b):ads;
@@ -374,7 +392,7 @@ if(fine&&!still){
   const loop=()=>{rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)};loop();
 }
 if(!still&&'IntersectionObserver' in window){
-  const els=document.querySelectorAll('.band:not(.hero) h2, .band .lead, .clip, .terms, .perk, .agcta');
+  const els=document.querySelectorAll('.band:not(.hero) h2, .band .lead, .clip, .terms, .perk, .agcta, .pillar');
   els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%5)*70)+'ms'});
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(el=>io.observe(el));
