@@ -127,6 +127,7 @@ dialog::backdrop{background:rgba(14,14,15,.92)}
 /* chips */
 .logos .lbl{font-size:14px;font-weight:700;color:var(--taupe);margin-inline-end:4px}
 .logos{gap:10px 10px}
+.cl{font-size:clamp(15px,1.5vw,18px);font-weight:300;color:var(--taupe2);line-height:1.8}.cl i{font-style:normal;margin:0 10px;color:#4a4744}
 .chip{font:inherit;font-size:clamp(15px,1.5vw,18px);font-weight:300;color:var(--taupe2);background:transparent;border:1px solid #2c2b2a;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
 .chip:hover{color:var(--stone);border-color:var(--taupe)}
 .chip[aria-pressed=true]{background:var(--stone);color:var(--obs);border-color:var(--stone);font-weight:500}
@@ -244,18 +245,19 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
 .contact .btns{margin-top:24px}
 @media(max-width:960px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.perks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){nav .wrap{flex-wrap:wrap!important;row-gap:8px!important}nav .wrap::before{content:"";order:2;flex-basis:100%;height:0}nav .wrap>a:not(.cta):not(.brand){display:inline-block!important;order:3;font-size:14px;padding:2px 0;margin-right:16px;color:#b3aba1}nav .wrap>a[aria-current]{color:#ece8e1}}
 </style>
 </head>
 <body id="top">
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="bar" id="bar"></div><div class="cur" id="cur"></div><div class="ring" id="ring"><span>PLAY</span></div>
-<nav><div class="wrap"><a class="brand" href="#top" aria-label="TNBNU Media, back to top"><img src="logo.png" alt="" width="36" height="34"><b>TNBNU MEDIA</b></a><a href="#brands">Campaigns</a><a href="#work">Short-form</a><a href="#agencies">Agencies</a><a href="partners/">Partners</a><a href="#packages">Retainers</a><a href="#process">Process</a><a class="cta" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Request a test edit</a></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top" aria-label="TNBNU Media, back to top"><img src="logo.png" alt="" width="36" height="34"><b>TNBNU MEDIA</b></a><a href="work/">Our work</a><a href="partners/">Partners</a><a href="#packages">Retainers</a><a class="cta" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Request a test edit</a></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
     <h1>Considered <span style="white-space:nowrap">post-production</span> for <b>brands and agencies</b></h1>
     <p>TNBNU Media is a Nairobi-based studio that works behind the camera as well as in the edit. We understand footage from the moment it is captured, and deliver short-form content, advertising and brand films for clients worldwide on a clear monthly retainer.</p>
-    <div class="btns"><a class="btn" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Request a test edit</a><a class="btn ghost" href="#brands">View our work</a></div>
+    <div class="btns"><a class="btn" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Request a test edit</a><a class="btn ghost" href="work/">View our work</a></div>
     <div class="facts">
       <div><strong>400+</strong><span>short-form edits delivered</span></div>
       <div><strong>48h</strong><span>first-draft turnaround</span></div>
@@ -269,9 +271,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
   <div class="logos" id="chips"></div>
   <div class="head"><h2>Selected campaigns</h2><p class="lead" style="margin:0">Advertising films for jewellery, automotive, hospitality and real estate brands, finished with deliberate pacing, colour grading and sound design.</p></div>
   <div class="ads" id="ads"></div>
-  <a class="case spot" href="elias-jewellers/"><span class="k">Case study</span><span class="t">Heart of the Ocean: a launch film shot in natural light on location in Zanzibar for Elias Jewellers</span><span class="go">Read the case study →</span></a>
-  <a class="case spot" href="11motors/" style="margin-top:12px"><span class="k">Case study</span><span class="t">Me and My Friend: a Lexus LX 600 film for 11Motors about the bond between a driver and her car</span><span class="go">Read the case study →</span></a>
-  <a class="case spot" href="shukran-palace/" style="margin-top:12px"><span class="k">Case study</span><span class="t">Shukran Palace: a property film for Zanzibar, built on architecture, shadow and emotion rather than speed</span><span class="go">Read the case study →</span></a>
+  <a class="case spot" href="work/"><span class="k">Case studies</span><span class="t">How these films were made: Elias Jewellers, 11Motors and Shukran Palace</span><span class="go">Our work →</span></a>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
@@ -298,7 +298,7 @@ body.has-cur .cur,body.has-cur .ring{opacity:1}
     <div class="perk spot"><span class="n">05</span><h3>Progress around the clock</h3><p>Based in Nairobi (GMT+3), we work while your team is offline. Footage shared at close of business in London, Dubai or New York is in progress overnight.</p></div>
     <div class="perk spot"><span class="n">06</span><h3>Scalable capacity</h3><p>Engage us on a monthly retainer for consistent volume, or on a project basis to support major campaigns.</p></div>
   </div>
-  <div class="agcta"><p>Evaluate our work at no cost. Share a raw clip from a current project and we will return a finished edit, with no obligation.</p><a class="btn" href="https://wa.me/254793635942?text=Hello%20Japheth%2C%20I%20would%20like%20to%20request%20a%20complimentary%20test%20edit.%20The%20raw%20clip%20is%20here%3A%20" target="_blank" rel="noopener">Get a free test edit</a></div>
+  <div class="agcta"><p>We already work as the post-production partner for agencies such as Akira Digital.</p><a class="btn ghost" href="partners/">Meet our partners</a></div>
 </div></section>
 
 <section class="band pk" id="packages"><div class="wrap">
@@ -368,7 +368,7 @@ const frame=c=>`<div class="frame ${c.f||''}">${th(c.id)}<span class="who">${e(c
 const card=c=>`<a class="clip${c.wide?' wide':''}" href="${url(c.id)}" data-id="${e(c.id)}"${c.wide?' data-wide="1"':''} target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.kind)}</div></a>`;
 const grid=document.getElementById('ads'),chips=document.getElementById('chips');
 const brands=["Elias Jewellers","11Motors","Pearl Mara","Shukran Palace","Keystone","Macaash","Kyra"];
-chips.innerHTML='<span class="lbl">Clients include</span><button class="chip" aria-pressed="true" data-b="">All campaigns</button>'+brands.map(b=>`<button class="chip" aria-pressed="false" data-b="${e(b)}">${e(b)}</button>`).join('');
+chips.innerHTML='<span class="lbl">Clients include</span><span class="cl">'+brands.map(e).join('<i>·</i>')+'</span>';
 const show=b=>{
   const list=b?ads.concat(clips).filter(c=>c.b===b):ads;
   grid.className='ads'+(b?' filt':'');
@@ -376,7 +376,6 @@ const show=b=>{
   grid.classList.remove('swap');void grid.offsetWidth;grid.classList.add('swap');
   chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.b===b)));
 };
-chips.addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(c)show(c.dataset.b)});
 show('');
 document.getElementById('hero').innerHTML=clips.slice(0,3).map(c=>`<a href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener" aria-label="Watch ${e(c.who)} ${e(c.what)}">${frame(c)}</a>`).join('');
 document.getElementById('clips').innerHTML=clips.map(c=>`<a class="clip" href="${url(c.id)}" data-id="${e(c.id)}" target="_blank" rel="noopener">${frame(c)}<div class="meta">${e(c.who.charAt(0)+c.who.slice(1).toLowerCase())} · ${e(c.what)}<span>${e(c.kind)}</span></div></a>`).join('');
